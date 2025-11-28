@@ -1,0 +1,29 @@
+defaults:
+  - _self_
+
+
+
+
+experiment: DDPM
+in_channels: 1
+hight: 28
+width: 28
+batch_size: 512
+num_workers: 4
+eval_nsamples: 100
+simple_var: True
+n_steps: 1000
+algo:
+  _target_: algorithms.ddpm.DDPM
+  device: ${device}
+  n_steps: ${n_steps}
+  min_beta: 0.0001
+  max_beta: 0.02
+
+net:
+  _target_: algorithms.network.UNet
+  n_steps: ${n_steps}
+  channels: [10,20,40,80]
+  pe_dim: 128
+  device: ${device}
+  residual: True

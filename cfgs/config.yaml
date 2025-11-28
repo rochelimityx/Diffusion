@@ -1,0 +1,34 @@
+defaults:
+  - _self_
+  - algo@_global_: ddpm
+  - override hydra/launcher: submitit_local
+
+
+
+#experiment
+experiment: exp
+
+#misc
+seed: 0
+device: cuda:0
+use_tb: True
+use_wandb: True
+log: log
+num_epochs: 100
+lr: 1e-3
+
+hydra:
+  run:
+    dir: ${log}/${experiment}/${now:%Y.%m.%d}/${now:%H%M%S}
+  sweep:
+    dir: ./exp/${now:%Y.%m.%d}/${now:%H%M%S}_{experiment}
+    subdir: ${hydra.job.num}
+  launcher:
+    timeout_min: 4300
+    cpus_per_task: 10
+    gpus_per_node: 1
+    tasks_per_node: 1
+    mem_gb: 160
+    nodes: 1
+    submitit_folder: ./exp/${now:%Y.%m.%d}/${now:%H%M%S}_{experiment}/.slurm
+    
